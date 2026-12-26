@@ -8,6 +8,7 @@ import {
   useSpring,
 } from "framer-motion";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { useLenis } from "lenis/react";
 import { showRealData, type showReelI } from "@/data/show-reel";
 import { Grain } from "./grain";
 import { ReelCard } from "./reel-card";
@@ -139,6 +140,13 @@ export default function ShowReel() {
   const lockTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dragStart = useRef<{ x: number; y: number } | null>(null);
   const suppressClick = useRef(false);
+  const lenis = useLenis();
+  const hasRestedOnReel = useRef(false);
+  const gestureSettled = useRef(false);
+  const isScrollAnimating = useRef(false);
+  const lastWheelAt = useRef(0);
+  const gestureTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const animTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const total = showRealData.length;
 
   useEffect(() => {
@@ -219,6 +227,127 @@ export default function ShowReel() {
     },
     [modal, navigate],
   );
+
+  // Two-step scroll: 1st scroll down from top lands on ShowReel,
+  // 2nd scroll down smoothly scrolls past ShowReel to the next section.
+  useEffect(() => {
+    const scrollToY = (targetY: number, duration = 0.75) => {
+      isScrollAnimating.current = true;
+      if (animTimer.current) clearTimeout(animTimer.current);
+
+      const finish = () => {
+        isScrollAnimating.current = false;
+        if (
+          hasRestedOnReel.current &&
+          performance.now() - lastWheelAt.current >= 160
+        ) {
+          gestureSettled.current = true;
+        }
+      };
+
+      if (lenis) {
+        lenis.scrollTo(targetY, {
+          duration,
+          lock: true,
+          force: true,
+          onComplete: finish,
+        });
+        animTimer.current = setTimeout(finish, duration * 1000 + 80);
+      } else {
+        window.scrollTo({ top: targetY, behavior: "smooth" });
+        animTimer.current = setTimeout(finish, duration * 1000 + 80);
+      }
+    };
+
+    const onScroll = () => {
+      const el = sectionRef.current;
+      if (!el) return;
+      const reelTop = el.offsetTop;
+      if (window.scrollY < reelTop - 60) {
+        hasRestedOnReel.current = false;
+        gestureSettled.current = false;
+      }
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (modal) return;
+      const el = sectionRef.current;
+      if (!el) return;
+      if (Math.abs(e.deltaY) < 2) return;
+
+      const y = window.scrollY;
+      const reelTop = el.offsetTop;
+      const reelBottom = reelTop + el.offsetHeight;
+
+      // Once user has scrolled past ShowReel, let normal page scroll work freely
+      if (y >= reelBottom - 40) return;
+
+      // Detect pause between separate wheel/trackpad gestures (inertia debounce)
+      lastWheelAt.current = performance.now();
+      if (gestureTimer.current) clearTimeout(gestureTimer.current);
+      gestureTimer.current = setTimeout(() => {
+        if (!isScrollAnimating.current) {
+          gestureSettled.current = true;
+        }
+      }, 160);
+
+      // Absorb wheel events while a snap animation is in progress
+      if (isScrollAnimating.current) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+
+      if (e.deltaY > 0) {
+        // 1st downward scroll from Hero (above ShowReel): snap cleanly onto ShowReel
+        if (y < reelTop - 12 || !hasRestedOnReel.current) {
+          e.preventDefault();
+          e.stopPropagation();
+          hasRestedOnReel.current = true;
+          gestureSettled.current = false;
+          if (Math.abs(y - reelTop) > 8) {
+            scrollToY(reelTop, 0.75);
+          }
+          return;
+        }
+
+        // Still receiving inertia from the 1st scroll gesture — hold on ShowReel
+        if (!gestureSettled.current) {
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
+
+        // 2nd downward scroll while resting on ShowReel: scroll past to next section
+        e.preventDefault();
+        e.stopPropagation();
+        gestureSettled.current = false;
+        scrollToY(reelBottom, 0.85);
+        return;
+      }
+
+      // Upward scroll while resting near top of ShowReel: return cleanly to Hero
+      if (e.deltaY < 0 && y <= reelTop + 20) {
+        e.preventDefault();
+        e.stopPropagation();
+        hasRestedOnReel.current = false;
+        gestureSettled.current = false;
+        if (y > 8) {
+          scrollToY(0, 0.75);
+        }
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("wheel", onWheel, { passive: false, capture: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("wheel", onWheel, { capture: true });
+      if (gestureTimer.current) clearTimeout(gestureTimer.current);
+      if (animTimer.current) clearTimeout(animTimer.current);
+    };
+  }, [lenis, modal]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
