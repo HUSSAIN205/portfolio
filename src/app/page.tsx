@@ -10,6 +10,7 @@ import Preloader from "@/components/common/preloader";
 import ShowReel from "@/components/sections/showreel";
 import CollabSec from "@/components/sections/home/collab-section";
 import AboutScrollSection from "@/components/sections/about/about-scroll-section";
+import SkillsSection from "@/components/sections/home/skills-section";
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -47,9 +48,10 @@ export default function Home() {
         <AboutScrollSection />
       </section>
 
-      {/* <div className="w-full scroll-mt-24" id="services">
-        <LogoCloud />
-      </div> */}
+      {/* Skills Section */}
+      <section id="skills" className="w-full scroll-mt-24">
+        <SkillsSection />
+      </section>
 
       {/* Services Section */}
       {/* <section id="services" className="w-full scroll-mt-24">

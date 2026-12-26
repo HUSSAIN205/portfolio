@@ -12,6 +12,7 @@ export default function StructuredData() {
     jobTitle: "Programmer & Motion Designer",
     sameAs: [
       "https://github.com/HUSSAIN205?tab=repositories",
+      "https://www.linkedin.com/in/hussain-kola-9634b3252/",
       "https://www.instagram.com/hussain_kola4/",
     ],
     knowsAbout: [

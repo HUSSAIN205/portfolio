@@ -22,7 +22,13 @@ const AboutMe = () => {
       className="relative h-dvh md:h-screen w-full overflow-hidden flex flex-col items-center justify-end"
     >
       {/* Background Noise Texture for Awwwards feel */}
-      <div className="absolute inset-0 z-0 opacity-[0.05] pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"></div>
+      <div
+        className="absolute inset-0 z-0 opacity-[0.05] pointer-events-none"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
+          backgroundSize: "200px",
+        }}
+      />
       <div className="absolute inset-0 z-0">
         <Image
           src="/Name.png"
@@ -68,11 +74,11 @@ const AboutMe = () => {
             Featured Work
           </span>
           <span className="w-1 h-1 bg-foreground rounded-full" />
-          <span className="text-sm font-bold">Coder</span>
+          <span className="text-sm font-bold">Vibe Coder</span>
           <span className="w-1 h-1 bg-foreground rounded-full" />
-          <span className="text-sm font-bold">Creative Director</span>
+          <span className="text-sm font-bold">Full-Stack Dev</span>
           <span className="w-1 h-1 bg-foreground rounded-full" />
-          <span className="text-sm font-bold">Video Editor</span>
+          <span className="text-sm font-bold">AI / ML Builder</span>
         </div>
       </motion.div>
 
@@ -93,11 +99,11 @@ const AboutMe = () => {
             </span>
             <span className="w-1 h-1 bg-foreground rounded-full" />
             <span className="hover:text-primary transition-colors cursor-pointer">
-              Video Editor
+              Full-Stack Dev
             </span>
             <span className="w-1 h-1 bg-foreground rounded-full" />
             <span className="hover:text-primary transition-colors cursor-pointer">
-              Graphic Designer
+              AI / ML Builder
             </span>
           </div>
         </div>
@@ -122,6 +128,15 @@ const AboutMe = () => {
             >
               <span className="hover:text-primary transition-colors cursor-pointer">
                 Github
+              </span>
+            </Link>
+            <span className="w-1 h-1 bg-foreground rounded-full" />
+            <Link
+              href={"https://www.linkedin.com/in/hussain-kola-9634b3252/"}
+              target="_blank"
+            >
+              <span className="hover:text-primary transition-colors cursor-pointer">
+                LinkedIn
               </span>
             </Link>
           </div>

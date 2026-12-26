@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <polygon points="64,10 112,37 112,91 64,118 16,91 16,37" fill="#1E293B" stroke="#5FA04E" stroke-width="4"/>
+  <path fill="#5FA04E" d="M64 26L98 45v38L64 102 30 83V45l34-19z" opacity="0.22"/>
+  <text x="64" y="73" text-anchor="middle" fill="#68A063" font-family="monospace" font-size="24" font-weight="bold">NODE</text>
+</svg>

@@ -4,11 +4,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRef, useEffect } from "react";
 import {
-  FaBehance,
+  FaGithub,
   FaInstagram,
-  FaYoutube,
+  FaLinkedinIn,
   FaArrowRight,
-  FaDiscord,
 } from "react-icons/fa6";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { getCalApi } from "@calcom/embed-react";
@@ -174,8 +173,8 @@ export default function CreativeFooter() {
               </span>
             </Link>
             <p className="max-w-xs text-muted-foreground text-sm leading-relaxed">
-              A creative agency crafting digital experiences that merge art with
-              functionality.
+              Software developer &amp; AI/ML builder crafting full-stack web
+              apps, intelligent systems, and developer tools.
             </p>
           </motion.div>
 
@@ -193,6 +192,7 @@ export default function CreativeFooter() {
             {[
               { label: "Home", href: "#hero" },
               { label: "About", href: "#about" },
+              { label: "Skills", href: "#skills" },
               { label: "Projects", href: "#projects" },
               { label: "Contact", href: "#contact" },
             ].map((item, i) => (
@@ -231,8 +231,13 @@ export default function CreativeFooter() {
             <div className="flex flex-wrap gap-2">
               <SocialLink
                 href="https://github.com/HUSSAIN205?tab=repositories"
-                icon={FaYoutube}
+                icon={FaGithub}
                 label="GitHub"
+              />
+              <SocialLink
+                href="https://www.linkedin.com/in/hussain-kola-9634b3252/"
+                icon={FaLinkedinIn}
+                label="LinkedIn"
               />
               <SocialLink
                 href="https://www.instagram.com/hussain_kola4/"

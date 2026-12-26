@@ -15,10 +15,9 @@ const navLinks = [
 ];
 
 const socialLinks = [
-  { name: "YouTube", href: "https://www.youtube.com/@yourusername" },
-  { name: "Behance", href: "https://www.behance.net/yourusername" },
-  { name: "Instagram", href: "https://www.instagram.com/yourusername" },
-  { name: "Discord", href: "https://discord.gg/yourinvite" },
+  { name: "GitHub", href: "https://github.com/HUSSAIN205?tab=repositories" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/hussain-kola-9634b3252/" },
+  { name: "Instagram", href: "https://www.instagram.com/hussain_kola4/" },
 ];
 
 const EASE_OPEN: [number, number, number, number] = [0.76, 0, 0.24, 1];

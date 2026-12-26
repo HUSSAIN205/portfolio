@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <polygon points="20,14 108,14 100,104 64,114 28,104" fill="#E34F26"/>
+  <polygon points="64,22 99,22 92,98 64,106" fill="#EF652A"/>
+  <path fill="#FFFFFF" d="M64 49H44l1.1 12H64v12H46.2l1 11L64 88.5V101L36.2 93.3 33.4 61l-1-12H64V37H31.3l-1-11H64v23z"/>
+  <path fill="#EBEBEB" d="M64 49v12h14.7l-1.4 16L64 80.5V93l23.6-6.5.2-2.2 2.7-30.3.3-3H64zm0-23v11h28l.3-2.6.6-6 .2-2.4H64z"/>
+</svg>
