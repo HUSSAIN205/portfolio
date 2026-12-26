@@ -1,10 +1,14 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  useMotionValue,
+  useSpring,
+} from "framer-motion";
 
 export default function CustomCursor() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [hoverState, setHoverState] = useState<
     "default" | "link" | "button" | "text"
   >("default");
@@ -12,26 +16,30 @@ export default function CustomCursor() {
   const [isVisible, setIsVisible] = useState(false);
   const [isTouchDevice, setIsTouchDevice] = useState(false);
 
+  // MotionValues keep mousemove updates off React's render path (zero re-renders/sec)
+  const rawX = useMotionValue(-100);
+  const rawY = useMotionValue(-100);
+  const dotX = useSpring(rawX, { stiffness: 1000, damping: 40, mass: 0.1 });
+  const dotY = useSpring(rawY, { stiffness: 1000, damping: 40, mass: 0.1 });
+  const ringX = useSpring(rawX, { stiffness: 400, damping: 28, mass: 0.5 });
+  const ringY = useSpring(rawY, { stiffness: 400, damping: 28, mass: 0.5 });
+
   useEffect(() => {
-    // Check if it's a touch device
     if (window.matchMedia("(pointer: coarse)").matches) {
       setIsTouchDevice(true);
       return;
     }
 
     const updateMousePosition = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-      setIsVisible((prev) => {
-        if (!prev) return true;
-        return prev;
-      });
+      rawX.set(e.clientX);
+      rawY.set(e.clientY);
+      setIsVisible((prev) => (prev ? prev : true));
     };
 
     const handleMouseOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       if (!target || !target.tagName) return;
 
-      // Find the closest clickable element
       const clickable = target.closest(
         "a, button, input, textarea, select, [role='button'], .cursor-pointer",
       );
@@ -52,20 +60,14 @@ export default function CustomCursor() {
       }
     };
 
-    const handleMouseLeave = () => {
-      setIsVisible(false);
-    };
+    const handleMouseLeave = () => setIsVisible(false);
+    const handleMouseEnter = () => setIsVisible(true);
 
-    const handleMouseEnter = () => {
-      setIsVisible(true);
-    };
-
-    window.addEventListener("mousemove", updateMousePosition);
-    window.addEventListener("mouseover", handleMouseOver);
+    window.addEventListener("mousemove", updateMousePosition, { passive: true });
+    window.addEventListener("mouseover", handleMouseOver, { passive: true });
     document.addEventListener("mouseleave", handleMouseLeave);
     document.addEventListener("mouseenter", handleMouseEnter);
 
-    // Add global style to hide cursor on all elements
     const style = document.createElement("style");
     style.innerHTML = `
       * {
@@ -83,7 +85,7 @@ export default function CustomCursor() {
         document.head.removeChild(style);
       }
     };
-  }, []);
+  }, [rawX, rawY]);
 
   if (isTouchDevice || !isVisible) return null;
 
@@ -95,27 +97,20 @@ export default function CustomCursor() {
     <>
       {/* Main dot */}
       <motion.div
-        className="fixed top-0 left-0 w-2 h-2 bg-white rounded-full pointer-events-none z-[9999] mix-blend-difference"
+        className="pointer-events-none fixed left-0 top-0 z-[9999] h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white mix-blend-difference"
+        style={{ x: dotX, y: dotY }}
         animate={{
-          x: mousePosition.x - 4,
-          y: mousePosition.y - 4,
           scale: isHovering ? 0 : 1,
           opacity: isHovering ? 0 : 1,
         }}
-        transition={{
-          type: "spring",
-          stiffness: 1000,
-          damping: 40,
-          mass: 0.1,
-        }}
+        transition={{ duration: 0.15 }}
       />
 
       {/* Trailing circle / Hover state */}
       <motion.div
-        className="fixed top-0 left-0 rounded-full pointer-events-none z-[9998] mix-blend-difference flex items-center justify-center overflow-hidden"
+        className="pointer-events-none fixed left-0 top-0 z-[9998] flex -translate-x-1/2 -translate-y-1/2 items-center justify-center overflow-hidden rounded-full mix-blend-difference"
+        style={{ x: ringX, y: ringY }}
         animate={{
-          x: isHovering ? mousePosition.x - 40 : mousePosition.x - 16,
-          y: isHovering ? mousePosition.y - 40 : mousePosition.y - 16,
           width: isHovering ? 80 : 32,
           height: isHovering ? 80 : 32,
           backgroundColor: isHovering
@@ -165,7 +160,7 @@ export default function CustomCursor() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.5 }}
               transition={{ duration: 0.2 }}
-              className="text-black text-sm font-bold uppercase tracking-widest"
+              className="text-sm font-bold uppercase tracking-widest text-black"
             >
               {hoverText}
             </motion.div>

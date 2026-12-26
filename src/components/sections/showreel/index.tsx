@@ -133,7 +133,9 @@ export default function ShowReel() {
   const [cursorVisible, setCursorVisible] = useState(false);
   const [lastNav, setLastNav] = useState(0);
   const [isTouch, setIsTouch] = useState(false);
+  const [inView, setInView] = useState(true);
 
+  const sectionRef = useRef<HTMLElement | null>(null);
   const lockTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dragStart = useRef<{ x: number; y: number } | null>(null);
   const suppressClick = useRef(false);
@@ -141,6 +143,18 @@ export default function ShowReel() {
 
   useEffect(() => {
     setIsTouch(window.matchMedia("(pointer: coarse)").matches);
+  }, []);
+
+  // Pause autoplay timer when ShowReel is scrolled off-screen
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.1 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   const mountedIndices = useMemo(() => {
@@ -157,15 +171,15 @@ export default function ShowReel() {
   const springX = useSpring(cursorX, { stiffness: 500, damping: 40 });
   const springY = useSpring(cursorY, { stiffness: 500, damping: 40 });
 
-  // 10-second autoplay — pauses while modal is open, resets on manual nav
+  // 10-second autoplay — pauses while modal is open or section is off-screen
   useEffect(() => {
-    if (modal || total <= 1) return;
+    if (modal || !inView || total <= 1) return;
     const id = setInterval(() => {
       setDir(1);
       setActive((prev) => (prev + 1) % total);
     }, 10000);
     return () => clearInterval(id);
-  }, [modal, total, lastNav]);
+  }, [modal, inView, total, lastNav]);
 
   const navigate = useCallback(
     (step: number) => {
@@ -226,6 +240,7 @@ export default function ShowReel() {
       <VideoModal item={modal} onClose={() => setModal(null)} />
 
       <section
+        ref={sectionRef}
         className={`relative h-dvh md:h-screen w-full select-none overflow-hidden bg-black ${
           modal || isTouch ? "cursor-auto" : "cursor-none"
         }`}

@@ -129,25 +129,13 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/*
-          The hero video (/hv.webm) is eagerly buffered by its own
-          <video preload="auto" fetchpriority="high"> in AboutMe. We intentionally
-          do NOT use <link rel="preload" as="video"> — browsers reject "video" as
-          an unsupported `as` value, which is what triggered the console warning.
-        */}
-
-        {/* Warm up video streaming connections early so ShowReel loads faster */}
-        <link rel="preconnect" href="https://www.youtube-nocookie.com" />
-        <link rel="preconnect" href="https://img.youtube.com" />
-        <link rel="preconnect" href="https://player.vimeo.com" />
-
-        {/* ImageKit serves the 47 AboutScrollSection frames (crossOrigin) */}
+        {/* Preconnect to GitHub raw assets used in ShowReel */}
         <link
           rel="preconnect"
-          href="https://ik.imagekit.io"
+          href="https://raw.githubusercontent.com"
           crossOrigin="anonymous"
         />
-        <link rel="dns-prefetch" href="https://ik.imagekit.io" />
+        <link rel="dns-prefetch" href="https://raw.githubusercontent.com" />
 
         <StructuredData />
         <Analytics />

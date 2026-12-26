@@ -10,14 +10,12 @@ import {
   AnimatePresence,
 } from "framer-motion";
 import CollabModal from "./collab-modal";
-import { useIsMobile } from "@/hooks/use-mobile";
 
 const CollabSec: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState<null | "left" | "right">(null);
   const [animationComplete, setAnimationComplete] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
-  const isMobile = useIsMobile();
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -65,18 +63,6 @@ const CollabSec: React.FC = () => {
         ref={containerRef}
         className="relative flex flex-col items-center justify-center overflow-hidden h-auto md:min-h-screen"
       >
-        {/* Noise grain overlay — a full-viewport `fixed` layer that repaints on
-            every scroll frame. Skipped on phones where it costs more than it adds. */}
-        {!isMobile && (
-          <div
-            className="pointer-events-none fixed inset-0 z-50 opacity-[0.04]"
-            style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
-              backgroundSize: "200px",
-            }}
-          />
-        )}
-
         {/* ── TITLE ── */}
         <motion.div
           style={{ y: titleY, opacity: titleOpacity }}

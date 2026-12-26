@@ -20,8 +20,8 @@ export function useAssetLoader() {
   const [isComplete, setIsComplete] = useState(false);
 
   useEffect(() => {
-    const MIN_MS = 2200; // let the greeting animation breathe
-    const MAX_MS = 9000; // never hold the site hostage to a slow asset
+    const MIN_MS = 900; // brief greeting reveal without delaying interactivity
+    const MAX_MS = 4500; // safety cap so slow network assets never block the site
     const start = performance.now();
 
     let realDone = false;

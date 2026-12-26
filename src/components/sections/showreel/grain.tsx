@@ -12,7 +12,7 @@ export function Grain() {
 
   return (
     <svg
-      className="pointer-events-none fixed inset-0 z-[999] h-full w-full opacity-[0.04]"
+      className="pointer-events-none absolute inset-0 z-20 h-full w-full opacity-[0.04]"
       aria-hidden
     >
       <filter id="grain-filter">

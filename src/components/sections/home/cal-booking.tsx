@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import Image from "next/image";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { getCalApi } from "@calcom/embed-react";
@@ -104,10 +105,13 @@ const CalBooking = () => {
           style={{ y: yImage }}
           className="relative z-0 w-full max-w-[280px] sm:max-w-[360px] lg:max-w-[500px] lg:ml-20 xl:ml-36 flex justify-center lg:justify-start"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src="/ichigo2.png"
             alt="Profile photo"
+            width={800}
+            height={1000}
+            loading="lazy"
+            sizes="(max-width: 640px) 280px, (max-width: 1024px) 360px, 500px"
             className="block object-contain w-full h-auto max-h-[380px] lg:max-h-[460px] drop-shadow-2xl"
           />
         </motion.div>
@@ -174,11 +178,11 @@ const CalBooking = () => {
 
             {/* Bottom Disciplines Bar */}
             <div className="border-t border-white/10 pt-3.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-neutral-400">
-              <span>MOTION GRAPHICS</span>
+              <span>WEB APPS</span>
               <span className="text-[#e11d48] font-bold">✦</span>
-              <span>WEBSITE</span>
+              <span>AI SYSTEMS</span>
               <span className="text-[#e11d48] font-bold">✦</span>
-              <span>OTHER</span>
+              <span>FULL-STACK</span>
             </div>
           </div>
         </motion.div>

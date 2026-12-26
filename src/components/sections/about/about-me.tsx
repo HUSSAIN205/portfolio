@@ -52,12 +52,13 @@ const AboutMe = () => {
         {/* Glow Effect */}
         <div className="absolute inset-0 bg-primary/20 blur-[100px] rounded-full group-hover:bg-primary/30 transition-all duration-500" />
 
-        {/* <div className="relative w-full h-full rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl bg-neutral-900/50 backdrop-blur-sm"> */}
-        {/* Swap for your own hero video/photo — see README for the full asset list */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src="/ichigo.png"
           alt="Profile photo"
+          width={900}
+          height={1100}
+          priority
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 60vw, 40vw"
           className="relative w-[125vw] md:w-[60vw] lg:w-[40vw] h-[75vh] md:h-[75dvh] object-contain object-bottom rounded-3xl"
         />
       </motion.div>
@@ -143,35 +144,6 @@ const AboutMe = () => {
         </div>
       </motion.div>
     </section>
-  );
-};
-
-// Helper Component for Stats
-const StatCard = ({
-  position,
-  label,
-  value,
-  delay,
-}: {
-  position: string;
-  label: string;
-  value: string;
-  delay: number;
-}) => {
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.8, y: 20 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ delay, duration: 0.5, type: "spring" }}
-      className={`absolute ${position} z-30`}
-    >
-      <div className="backdrop-blur-md bg-white/5 border border-white/10 p-4 rounded-xl shadow-2xl hover:bg-white/10 transition-colors duration-300 w-32 md:w-40">
-        <h3 className="text-3xl font-bold  mb-1">{value}</h3>
-        <p className="text-xs text-gray-500 dark:text-gray-300 uppercase tracking-wider font-mono">
-          {label}
-        </p>
-      </div>
-    </motion.div>
   );
 };
 

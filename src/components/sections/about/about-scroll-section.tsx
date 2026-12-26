@@ -219,14 +219,16 @@ const AboutScrollSection = () => {
   const pointerTargetRef = useRef({ x: 0, y: 0 });
   const pointerCurrentRef = useRef({ x: 0, y: 0 });
 
-  // Continuous 60fps 3D wireframe + particle morphing render loop
+  // 60fps 3D wireframe + particle loop — pauses automatically when off-screen
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const section = sectionRef.current;
+    if (!canvas || !section) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     let rafId = 0;
+    let isVisible = true;
     let width = 0;
     let height = 0;
     let dpr = 1;
@@ -245,7 +247,7 @@ const AboutScrollSection = () => {
 
     const start = performance.now();
 
-    const draw = (now: number) => {
+    const renderFrame = (now: number) => {
       const time = (now - start) * 0.001;
       const p = scrollProgressRef.current;
 
@@ -421,13 +423,32 @@ const AboutScrollSection = () => {
         ctx.fill();
       }
 
-      rafId = requestAnimationFrame(draw);
+      if (isVisible) {
+        rafId = requestAnimationFrame(renderFrame);
+      } else {
+        rafId = 0;
+      }
     };
 
-    rafId = requestAnimationFrame(draw);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && rafId === 0) {
+          rafId = requestAnimationFrame(renderFrame);
+        } else if (!isVisible && rafId !== 0) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      },
+      { rootMargin: "200px" },
+    );
+
+    observer.observe(section);
+    rafId = requestAnimationFrame(renderFrame);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      observer.disconnect();
+      if (rafId !== 0) cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
     };
   }, []);
